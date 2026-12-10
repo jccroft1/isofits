@@ -1,0 +1,68 @@
+.class-control {
+  padding: 0;
+  border: 0;
+  margin: 0 0 23px;
+  min-width: 0;
+}
+
+.class-control legend {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 10px;
+  padding: 0;
+  gap: 7px;
+}
+
+.hole .dot {
+  background: #4b86dd;
+}
+
+.shaft .dot {
+  background: #35a482;
+}
+
+.class-chip {
+  margin-left: auto;
+  background: #eef4fe;
+  color: #5684c6;
+  padding: 2px 7px;
+  border-radius: 4px;
+  font-size: 10px;
+}
+
+.shaft .class-chip {
+  background: #edf8f3;
+  color: #389c7e;
+}
+
+.select-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.select-row label {
+  color: #8993a1;
+  font-size: 10px;
+}
+
+.select-row select {
+  display: block;
+  width: 100%;
+  background: #fff;
+  color: #334159;
+  border: 1px solid #dfe5ed;
+  border-radius: 6px;
+  padding: 9px 10px;
+  margin-top: 5px;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .class-control {
+    margin-bottom: 18px;
+  }
+}

@@ -1,3 +1,5 @@
+import './SkipLink.css';
+
 interface SkipLinkProps {
   targetId: string;
 }

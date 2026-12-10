@@ -1,0 +1,6 @@
+.guide {
+  max-width: 960px;
+  margin: 40px auto;
+  overflow-wrap: anywhere;
+  line-height: 1.75;
+}

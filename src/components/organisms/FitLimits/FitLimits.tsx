@@ -1,7 +1,8 @@
-import type { FitResult, ToleranceZone } from '../../lib/fits';
-import { formatDeviation } from '../../lib/fitFormatting';
-import type { DeviationUnit } from '../../lib/fitFormatting';
-import Icon from '../atoms/Icon';
+import './FitLimits.css';
+import type { FitResult, ToleranceZone } from '../../../lib/fits';
+import { formatDeviation } from '../../../lib/fitFormatting';
+import type { DeviationUnit } from '../../../lib/fitFormatting';
+import Icon from '../../atoms/Icon/Icon';
 
 type LimitsRow = [label: string, format: (zone: ToleranceZone) => string, unit: string];
 

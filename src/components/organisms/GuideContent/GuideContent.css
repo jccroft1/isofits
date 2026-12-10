@@ -1,0 +1,77 @@
+.guide h1 {
+  margin-bottom: 30px;
+}
+
+.guide h2 {
+  margin-top: 2.75rem;
+  font-size: 23px;
+}
+
+.guide h3 {
+  margin-top: 2rem;
+  font-size: 18px;
+}
+
+.guide h2,
+.guide h3 {
+  scroll-margin-top: 1.5rem;
+}
+
+.guide p,
+.guide li {
+  color: #536176;
+}
+
+.guide blockquote {
+  margin: 1.5rem 0;
+  border-left: 3px solid #83a6d8;
+  padding: .25rem 1.25rem;
+  background: #edf3fa;
+}
+
+.guide pre {
+  padding: 1rem;
+  background: #eaf0f7;
+  border-radius: .5rem;
+  overflow-x: auto;
+  font-size: 12px;
+}
+
+code {
+  font-family: ui-monospace, Consolas, monospace;
+}
+
+:not(pre) > code {
+  background: #eaf0f7;
+  padding: .1rem .25rem;
+  border-radius: .2rem;
+}
+
+.table-scroll {
+  overflow-x: auto;
+  margin: 1.5rem 0;
+}
+
+.guide table {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 12px;
+  background: #fff;
+}
+
+.guide th,
+.guide td {
+  text-align: left;
+  padding: .7rem;
+  border: 1px solid #dde3ed;
+}
+
+.guide th {
+  background: #eaf0f7;
+}
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: .5rem 0;
+}

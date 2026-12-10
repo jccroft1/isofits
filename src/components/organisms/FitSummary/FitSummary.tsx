@@ -1,6 +1,7 @@
-import type { FitResult } from '../../lib/fits';
-import { formatDeviation } from '../../lib/fitFormatting';
-import type { DeviationUnit } from '../../lib/fitFormatting';
+import './FitSummary.css';
+import type { FitResult } from '../../../lib/fits';
+import { formatDeviation } from '../../../lib/fitFormatting';
+import type { DeviationUnit } from '../../../lib/fitFormatting';
 
 interface FitSummaryProps {
   result: FitResult;

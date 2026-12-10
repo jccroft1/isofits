@@ -1,8 +1,9 @@
+import './FitControls.css';
 import { Link } from 'react-router-dom';
-import { holeClasses, shaftClasses } from '../../lib/fits';
-import type { DeviationUnit } from '../../lib/fitFormatting';
-import Icon from '../atoms/Icon';
-import ClassSelect from '../molecules/ClassSelect';
+import { holeClasses, shaftClasses } from '../../../lib/fits';
+import type { DeviationUnit } from '../../../lib/fitFormatting';
+import Icon from '../../atoms/Icon/Icon';
+import ClassSelect from '../../molecules/ClassSelect/ClassSelect';
 
 const presets = [
   ['H7', 'g6', 'Sliding'], ['H7', 'h6', 'Locational'], ['H8', 'f7', 'Running'],

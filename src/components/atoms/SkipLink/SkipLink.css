@@ -1,0 +1,12 @@
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  background: white;
+  padding: .75rem;
+  z-index: 2;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}

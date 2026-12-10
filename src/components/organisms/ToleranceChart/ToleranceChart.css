@@ -1,0 +1,75 @@
+.chart-panel {
+  overflow: hidden;
+}
+
+.chart-panel .panel-heading {
+  padding: 20px 24px 0;
+}
+
+.tolerance-chart {
+  width: 100%;
+  display: block;
+  max-height: 345px;
+  margin-top: 4px;
+}
+
+.chart-footer {
+  border-top: 1px solid #f0f2f5;
+  margin: 0 24px;
+  padding: 14px 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 9px;
+  color: #939dab;
+}
+
+.chart-footer > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-square {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  display: inline-block;
+}
+
+.hole-square {
+  background: #72a0e4;
+}
+
+.shaft-square {
+  background: #67b99f;
+}
+
+.scale-note {
+  margin-left: auto;
+  color: #a4adba;
+}
+
+@media (max-width: 950px) {
+  .chart-footer {
+    gap: 12px;
+  }
+
+  .scale-note {
+    display: none !important;
+  }
+}
+
+@media (max-width: 700px) {
+  .chart-panel .panel-heading {
+    padding: 19px 18px 0;
+  }
+
+  .tolerance-chart {
+    min-height: 220px;
+  }
+
+  .chart-footer {
+    margin: 0 18px;
+  }
+}

@@ -1,13 +1,14 @@
+import './Home.css';
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { calculate } from '../../lib/fits';
-import type { FitResult } from '../../lib/fits';
-import { formatDeviation } from '../../lib/fitFormatting';
-import type { DeviationUnit } from '../../lib/fitFormatting';
-import FitControls from '../organisms/FitControls';
-import FitSummary from '../organisms/FitSummary';
-import ToleranceChart from '../organisms/ToleranceChart';
-import FitLimits from '../organisms/FitLimits';
+import { calculate } from '../../../lib/fits';
+import type { FitResult } from '../../../lib/fits';
+import { formatDeviation } from '../../../lib/fitFormatting';
+import type { DeviationUnit } from '../../../lib/fitFormatting';
+import FitControls from '../../organisms/FitControls/FitControls';
+import FitSummary from '../../organisms/FitSummary/FitSummary';
+import ToleranceChart from '../../organisms/ToleranceChart/ToleranceChart';
+import FitLimits from '../../organisms/FitLimits/FitLimits';
 
 export default function Home() {
   const [nominal, setNominal] = useState('25');

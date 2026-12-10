@@ -1,3 +1,5 @@
+import './ClassSelect.css';
+
 interface ClassSelectProps {
   title: string;
   value: string;

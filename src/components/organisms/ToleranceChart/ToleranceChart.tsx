@@ -1,8 +1,9 @@
+import './ToleranceChart.css';
 import type { RefObject } from 'react';
-import type { FitResult, ToleranceZone } from '../../lib/fits';
-import { formatDeviation } from '../../lib/fitFormatting';
-import type { DeviationUnit } from '../../lib/fitFormatting';
-import Icon from '../atoms/Icon';
+import type { FitResult, ToleranceZone } from '../../../lib/fits';
+import { formatDeviation } from '../../../lib/fitFormatting';
+import type { DeviationUnit } from '../../../lib/fitFormatting';
+import Icon from '../../atoms/Icon/Icon';
 
 type ChartZone = [zone: ToleranceZone, x: number, cls: string, kind: 'hole' | 'shaft', color: string];
 

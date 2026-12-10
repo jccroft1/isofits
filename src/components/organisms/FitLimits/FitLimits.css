@@ -1,0 +1,85 @@
+.limits-panel .panel-heading {
+  padding: 20px 24px 0;
+}
+
+.limits-scroll {
+  overflow-x: auto;
+  padding: 14px 24px 0;
+}
+
+.limits-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+
+.limits-table th,
+.limits-table td {
+  text-align: right;
+  border: 0;
+  border-bottom: 1px solid #eef1f5;
+  padding: 10px 0;
+  width: 30%;
+}
+
+.limits-table th:first-child {
+  text-align: left;
+  width: 40%;
+}
+
+.limits-table thead th {
+  background: none;
+  font-size: 10px;
+  font-weight: 550;
+  color: #8490a1;
+}
+
+.limits-table thead th:first-child {
+  color: #9aa4b1;
+}
+
+.limits-table .dot {
+  margin-right: 6px;
+  width: 5px;
+  height: 5px;
+}
+
+.limits-table tbody th {
+  font-weight: 400;
+  color: #7e8a9b;
+}
+
+.limits-table td {
+  font-weight: 550;
+  color: #4c5d75;
+}
+
+.limits-table small {
+  color: #a2abba;
+  font-size: 9px;
+  font-weight: 400;
+  margin-left: 3px;
+}
+
+.limits-table tr:last-child > * {
+  border-bottom: 0;
+}
+
+.copy-status {
+  font-size: 10px;
+  color: #42856e;
+  padding: 0 24px 12px;
+  min-height: 12px;
+}
+
+@media (max-width: 700px) {
+  .limits-panel .panel-heading {
+    padding: 19px 18px 0;
+  }
+
+  .limits-scroll {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+}

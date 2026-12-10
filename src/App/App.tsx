@@ -1,10 +1,11 @@
+import './App.css';
 import React from 'react';
 import { Route, Routes } from 'react-router-dom';
-import SkipLink from './components/atoms/SkipLink';
-import SiteHeader from './components/organisms/SiteHeader';
-import Home from './components/pages/Home';
-import Help from './components/pages/Help';
-import useRouteEffects from './hooks/useRouteEffects';
+import SkipLink from '../components/atoms/SkipLink/SkipLink';
+import SiteHeader from '../components/organisms/SiteHeader/SiteHeader';
+import Home from '../components/pages/Home/Home';
+import Help from '../components/pages/Help/Help';
+import useRouteEffects from '../hooks/useRouteEffects';
 
 export default function App() {
   useRouteEffects();

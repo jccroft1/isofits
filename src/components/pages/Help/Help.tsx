@@ -1,6 +1,7 @@
+import './Help.css';
 import React from 'react';
-import GuideContent from '../organisms/GuideContent';
-import guide from '../../../docs/amesweb_iso286_guide.md?raw';
+import GuideContent from '../../organisms/GuideContent/GuideContent';
+import guide from '../../../../docs/amesweb_iso286_guide.md?raw';
 
 export default function Help() {
   return (
