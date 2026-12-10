@@ -1,4 +1,3 @@
-import React from 'react';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
 import remarkMath from 'remark-math';
@@ -7,7 +6,7 @@ import rehypeSlug from 'rehype-slug';
 import GuideLink from '../atoms/GuideLink';
 import 'katex/dist/katex.min.css';
 
-export default function GuideContent({ children }) {
+export default function GuideContent({ children }: { children: string }) {
   return (
     <ReactMarkdown
       remarkPlugins={[remarkGfm, remarkMath]}

@@ -1,6 +1,7 @@
-import React from 'react';
+import type { ComponentProps } from 'react';
+import type { ExtraProps } from 'react-markdown';
 
-export default function GuideLink({ href, children, node, ...props }) {
+export default function GuideLink({ href, children, node, ...props }: ComponentProps<'a'> & ExtraProps) {
   if (href?.startsWith('#')) {
     return (
       <a {...props} href={`#/help${href}`} onClick={(event) => {

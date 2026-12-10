@@ -1,5 +1,17 @@
 // Reference subset from docs/amesweb_iso286_guide.md, sections 4–5.
 // All deviations are micrometres. Do not extrapolate unsupported classes.
+export type ToleranceZone = [lower: number, upper: number];
+
+export interface FitResult {
+  nominal: number;
+  hole: ToleranceZone;
+  shaft: ToleranceZone;
+  min: number;
+  max: number;
+  type: 'Clearance' | 'Interference' | 'Transition';
+  step: [lower: number, upper: number];
+}
+
 export const bounds = [3, 6, 10, 18, 30, 50, 80, 120, 180, 250, 315, 400, 500];
 const widths = [
   [4,6,10,14,25,40,60], [5,8,12,18,30,48,75], [6,9,15,22,36,58,90],
@@ -18,9 +30,11 @@ const offsets = [
 export const holeClasses = ['H6','H7','H8','H9','H10','H11','G7','F7','F8','E9','D10','D9','JS6','JS7'];
 export const shaftClasses = ['h5','h6','h7','h8','h9','h10','h11','g5','g6','f6','f7','f8','e8','e9','d9','d10','d11','js6','js7','k6','m6','n6','p6'];
 
-function zone(index, cls, hole) {
+function zone(index: number, cls: string, hole: boolean): ToleranceZone {
   if (!(hole ? holeClasses : shaftClasses).includes(cls)) throw new Error('Unsupported tolerance class.');
-  const [, position, grade] = cls.match(/^([a-z]+)(\d+)$/i);
+  const match = cls.match(/^([a-z]+)(\d+)$/i);
+  if (!match) throw new Error('Unsupported tolerance class.');
+  const [, position, grade] = match;
   const width = widths[index][Number(grade) - 5];
   const p = position.toLowerCase();
   if (p === 'js') return [-width / 2, width / 2];
@@ -33,7 +47,7 @@ function zone(index, cls, hole) {
   return [offset, offset + width];
 }
 
-export function calculate(nominal, holeClass, shaftClass) {
+export function calculate(nominal: string | number, holeClass: string, shaftClass: string): FitResult {
   const n = Number(nominal);
   if (!Number.isFinite(n) || n <= 0 || n > 500) throw new Error('Enter a nominal size greater than 0 and up to 500 mm.');
   const index = bounds.findIndex(upper => n <= upper);
@@ -45,4 +59,4 @@ export function calculate(nominal, holeClass, shaftClass) {
   return { nominal: n, hole, shaft, min, max, type: min >= 0 ? 'Clearance' : max <= 0 ? 'Interference' : 'Transition', step: [bounds[index - 1] || 0, bounds[index]] };
 }
 
-export const signed = value => `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value)}`;
+export const signed = (value: number): string => `${value > 0 ? '+' : value < 0 ? '−' : ''}${Math.abs(value)}`;

@@ -1,6 +1,6 @@
 # ISO Fits 
 
-A minimal React site built with Vite, ready for GitHub Pages.
+A React + TypeScript site built with Vite, ready for GitHub Pages.
 
 ## Run locally
 
@@ -11,13 +11,14 @@ npm ci
 npm run dev
 ```
 
-Open the local URL printed by Vite. Edit `src/main.jsx` to change the page and `src/style.css` to change its styles.
+Open the local URL printed by Vite. Edit `src/main.tsx` to change the page and `src/style.css` to change its styles.
 
-## Build locally
+## Type-check and build locally
 
 ```sh
+npm run typecheck
 npm run build
 npm run preview
 ```
 
-The production site is generated in `dist/`. 
+The build runs strict TypeScript checking before bundling. The production site is generated in `dist/`.
