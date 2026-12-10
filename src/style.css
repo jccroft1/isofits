@@ -31,6 +31,7 @@ h2 { font-size: 14px; font-weight: 650; margin: 0; letter-spacing: -.1px; }
 .icon-button { display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; color: #909bab; padding: 5px; border-radius: 4px; }.icon-button:hover { background: #f0f4fa; color: #3977ce; }
 .nominal-label { display: block; font-size: 12px; font-weight: 550; margin: 24px 0 8px; }
 .number-input { display: flex; align-items: center; border: 1px solid #dce2eb; border-radius: 6px; height: 45px; padding: 0 12px; gap: 10px; }.number-input:focus-within { border-color: #75a2e0; box-shadow: 0 0 0 3px #edf4fe; }.number-input > span { color: #96a0af; font-size: 13px; }.number-input > span:first-child { font-size: 20px; }.number-input input { width: 100%; min-width: 0; border: 0; outline: 0; color: #263448; font-size: 18px; font-weight: 550; background: transparent; }.number-input.invalid { border-color: #d39778; }
+.nominal-slider { display: block; width: 100%; margin: 12px 0 0; accent-color: #397cda; cursor: pointer; }
 .input-hint { color: #949dac; font-size: 10px; margin: 7px 0 24px; }
 .class-control { padding: 0; border: 0; margin: 0 0 23px; min-width: 0; }.class-control legend { width: 100%; display: flex; align-items: center; font-size: 12px; font-weight: 600; margin-bottom: 10px; padding: 0; gap: 7px; }
 .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; }.hole .dot, .hole-dot { background: #4b86dd; }.shaft .dot, .shaft-dot { background: #35a482; }
