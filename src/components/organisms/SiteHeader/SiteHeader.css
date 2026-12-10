@@ -1,4 +1,4 @@
 .site-header {
-  background: #fff;
-  border-bottom: 1px solid #e6e9ee;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
 }

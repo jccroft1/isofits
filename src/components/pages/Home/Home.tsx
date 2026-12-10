@@ -2,6 +2,7 @@ import './Home.css';
 import { useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { calculate } from '../../../lib/fits';
+import { serializeSvg } from '../../../lib/svgExport';
 import type { FitResult } from '../../../lib/fits';
 import { formatDeviation } from '../../../lib/fitFormatting';
 import type { DeviationUnit } from '../../../lib/fitFormatting';
@@ -47,7 +48,7 @@ export default function Home() {
 
   const download = () => {
     if (!svgRef.current) return;
-    const url = URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(svgRef.current)], { type: 'image/svg+xml' }));
+    const url = URL.createObjectURL(new Blob([serializeSvg(svgRef.current)], { type: 'image/svg+xml' }));
     const a = document.createElement('a');
     a.href = url;
     a.download = `fit-${nominal}-${holeClass}-${shaftClass}.svg`;
@@ -57,11 +58,6 @@ export default function Home() {
 
   return (
     <section className="workspace">
-      <div className="page-heading">
-        <div>
-          <h1>Limits & fits calculator<span>.</span></h1>
-        </div>
-      </div>
       <div className="calculator-layout">
         <FitControls
           nominal={nominal}

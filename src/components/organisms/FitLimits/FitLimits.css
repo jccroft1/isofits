@@ -18,7 +18,7 @@
 .limits-table td {
   text-align: right;
   border: 0;
-  border-bottom: 1px solid #eef1f5;
+  border-bottom: 1px solid var(--divider);
   padding: 10px 0;
   width: 30%;
 }
@@ -32,11 +32,11 @@
   background: none;
   font-size: 10px;
   font-weight: 550;
-  color: #8490a1;
+  color: var(--text-muted);
 }
 
 .limits-table thead th:first-child {
-  color: #9aa4b1;
+  color: var(--text-muted);
 }
 
 .limits-table .dot {
@@ -47,16 +47,16 @@
 
 .limits-table tbody th {
   font-weight: 400;
-  color: #7e8a9b;
+  color: var(--text-muted);
 }
 
 .limits-table td {
   font-weight: 550;
-  color: #4c5d75;
+  color: var(--text-secondary);
 }
 
 .limits-table small {
-  color: #a2abba;
+  color: var(--text-muted);
   font-size: 9px;
   font-weight: 400;
   margin-left: 3px;
@@ -68,7 +68,7 @@
 
 .copy-status {
   font-size: 10px;
-  color: #42856e;
+  color: var(--success);
   padding: 0 24px 12px;
   min-height: 12px;
 }

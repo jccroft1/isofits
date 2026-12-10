@@ -10,14 +10,14 @@
   justify-content: center;
   background: none;
   border: 0;
-  color: #909bab;
+  color: var(--text-muted);
   padding: 5px;
   border-radius: 4px;
 }
 
 .icon-button:hover {
-  background: #f0f4fa;
-  color: #3977ce;
+  background: var(--surface-muted);
+  color: var(--accent);
 }
 
 .nominal-label {
@@ -30,7 +30,7 @@
 .number-input {
   display: flex;
   align-items: center;
-  border: 1px solid #dce2eb;
+  border: 1px solid var(--border);
   border-radius: 6px;
   height: 45px;
   padding: 0 12px;
@@ -38,12 +38,12 @@
 }
 
 .number-input:focus-within {
-  border-color: #75a2e0;
-  box-shadow: 0 0 0 3px #edf4fe;
+  border-color: var(--accent-border);
+  box-shadow: 0 0 0 3px var(--accent-soft);
 }
 
 .number-input > span {
-  color: #96a0af;
+  color: var(--text-muted);
   font-size: 13px;
 }
 
@@ -56,32 +56,32 @@
   min-width: 0;
   border: 0;
   outline: 0;
-  color: #263448;
+  color: var(--text);
   font-size: 18px;
   font-weight: 550;
   background: transparent;
 }
 
 .number-input.invalid {
-  border-color: #d39778;
+  border-color: var(--danger);
 }
 
 .nominal-slider {
   display: block;
   width: 100%;
   margin: 12px 0 0;
-  accent-color: #397cda;
+  accent-color: var(--accent);
   cursor: pointer;
 }
 
 .input-hint {
-  color: #949dac;
+  color: var(--text-muted);
   font-size: 10px;
   margin: 7px 0 24px;
 }
 
 .quick-fits {
-  border-top: 1px solid #edf0f4;
+  border-top: 1px solid var(--divider);
   padding-top: 20px;
 }
 
@@ -89,7 +89,7 @@
   font-size: 11px;
   font-weight: 550;
   margin: 0 0 10px;
-  color: #7f8999;
+  color: var(--text-muted);
 }
 
 .preset-grid {
@@ -99,11 +99,11 @@
 }
 
 .preset {
-  background: #fff;
-  border: 1px solid #e4e8ee;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 6px;
   padding: 9px 2px 7px;
-  color: #556174;
+  color: var(--text-secondary);
 }
 
 .preset strong {
@@ -114,22 +114,22 @@
 
 .preset span {
   font-size: 9px;
-  color: #96a0af;
+  color: var(--text-muted);
 }
 
 .preset:hover {
-  background: #f7faff;
-  border-color: #b7ceee;
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
 }
 
 .preset.active {
-  background: #eff5ff;
-  border-color: #88b0e8;
-  color: #3473cd;
+  background: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent);
 }
 
 .preset.active span {
-  color: #6c95cc;
+  color: var(--accent);
 }
 
 .unit-control {
@@ -138,13 +138,13 @@
   justify-content: space-between;
   margin-top: 23px;
   font-size: 11px;
-  color: #7d8898;
+  color: var(--text-muted);
 }
 
 .segmented {
   display: flex;
   padding: 3px;
-  background: #f2f4f7;
+  background: var(--surface-muted);
   border-radius: 6px;
 }
 
@@ -152,33 +152,33 @@
   border: 0;
   background: transparent;
   padding: 4px 12px;
-  color: #919aaa;
+  color: var(--text-muted);
   font-size: 11px;
   border-radius: 4px;
 }
 
 .segmented .selected {
-  background: #fff;
-  color: #45668e;
-  box-shadow: 0 1px 3px #25324715;
+  background: var(--surface);
+  color: var(--accent);
+  box-shadow: 0 1px 3px var(--shadow);
 }
 
 .guide-callout {
   display: flex;
   align-items: center;
   gap: 9px;
-  border-top: 1px solid #edf0f4;
+  border-top: 1px solid var(--divider);
   padding-top: 21px;
   margin-top: 22px;
   text-decoration: none;
-  color: #66758a;
+  color: var(--text-secondary);
   font-size: 10px;
 }
 
 .guide-callout small {
   display: block;
   font-size: 9px;
-  color: #9aa4b2;
+  color: var(--text-muted);
   margin-top: 2px;
 }
 
@@ -189,9 +189,9 @@
 
 .book-icon {
   padding: 5px 8px;
-  background: #f0f4fa;
+  background: var(--surface-muted);
   border-radius: 5px;
-  color: #6886ad;
+  color: var(--accent);
 }
 
 @media (max-width: 950px) {

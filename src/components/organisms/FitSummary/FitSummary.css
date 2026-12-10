@@ -23,20 +23,20 @@
 
 .diameter {
   font-weight: 350;
-  color: #9da7b5;
+  color: var(--text-muted);
   margin-right: 5px;
 }
 
 .hole-text {
-  color: #437ed0;
+  color: var(--hole);
 }
 
 .shaft-text {
-  color: #329778;
+  color: var(--shaft);
 }
 
 .slash {
-  color: #b9c1ce;
+  color: var(--text-muted);
   font-weight: 300;
   padding: 0 5px;
 }
@@ -45,9 +45,9 @@
   display: flex;
   align-items: center;
   gap: 7px;
-  color: #368a70;
-  background: #edf8f2;
-  border: 1px solid #deefe5;
+  color: var(--success);
+  background: var(--success-soft);
+  border: 1px solid var(--success-border);
   font-size: 11px;
   padding: 5px 10px;
   border-radius: 20px;
@@ -55,19 +55,19 @@
 }
 
 .fit-badge.transition {
-  color: #b58736;
-  background: #fff8e9;
-  border-color: #f3e8cd;
+  color: var(--warning);
+  background: var(--warning-soft);
+  border-color: var(--warning-border);
 }
 
 .fit-badge.interference {
-  color: #b9685b;
-  background: #fff1ee;
-  border-color: #f3e0db;
+  color: var(--danger);
+  background: var(--danger-soft);
+  border-color: var(--danger-border);
 }
 
 .fit-metrics {
-  border-top: 1px solid #edf0f4;
+  border-top: 1px solid var(--divider);
   margin-top: 20px;
   padding-top: 18px;
   display: grid;
@@ -78,7 +78,7 @@
 .fit-metrics > div > span {
   display: block;
   font-size: 10px;
-  color: #8893a3;
+  color: var(--text-muted);
   margin-bottom: 3px;
 }
 
@@ -86,25 +86,25 @@
   font-size: 26px;
   font-weight: 550;
   letter-spacing: -.7px;
-  color: #35445b;
+  color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
 .fit-metrics small {
   font-size: 12px;
-  color: #99a3b1;
+  color: var(--text-muted);
   font-weight: 400;
   letter-spacing: 0;
 }
 
 .metric-connector {
-  color: #c9d1dc;
+  color: var(--text-muted);
   font-size: 22px;
 }
 
 .fit-metrics p {
   grid-column: 1/-1;
-  color: #8a95a4;
+  color: var(--text-muted);
   font-size: 11px;
   margin: 12px 0 0;
 }

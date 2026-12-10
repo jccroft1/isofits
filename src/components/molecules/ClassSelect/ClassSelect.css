@@ -17,25 +17,25 @@
 }
 
 .hole .dot {
-  background: #4b86dd;
+  background: var(--hole);
 }
 
 .shaft .dot {
-  background: #35a482;
+  background: var(--shaft);
 }
 
 .class-chip {
   margin-left: auto;
-  background: #eef4fe;
-  color: #5684c6;
+  background: var(--accent-soft);
+  color: var(--hole);
   padding: 2px 7px;
   border-radius: 4px;
   font-size: 10px;
 }
 
 .shaft .class-chip {
-  background: #edf8f3;
-  color: #389c7e;
+  background: var(--shaft-soft);
+  color: var(--shaft);
 }
 
 .select-row {
@@ -45,16 +45,16 @@
 }
 
 .select-row label {
-  color: #8993a1;
+  color: var(--text-muted);
   font-size: 10px;
 }
 
 .select-row select {
   display: block;
   width: 100%;
-  background: #fff;
-  color: #334159;
-  border: 1px solid #dfe5ed;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
   border-radius: 6px;
   padding: 9px 10px;
   margin-top: 5px;

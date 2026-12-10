@@ -1,7 +1,9 @@
+@import './theme.css';
+
 :root {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  color: #263448;
-  background: #f7f8fa;
+  color: var(--text);
+  background: var(--background);
   font-synthesis: none;
   line-height: 1.5;
   font-size: 14px;
@@ -28,7 +30,7 @@ select {
 }
 
 a {
-  color: #3970bd;
+  color: var(--accent);
   text-underline-offset: .2em;
 }
 
@@ -44,7 +46,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid #8cb7f2;
+  outline: 3px solid var(--focus);
   outline-offset: 3px;
 }
 
@@ -62,7 +64,7 @@ main:focus {
   font-size: 10px;
   font-weight: 650;
   letter-spacing: 1.5px;
-  color: #8a94a4;
+  color: var(--text-muted);
 }
 
 h1 {
@@ -74,14 +76,14 @@ h1 {
 }
 
 h1 > span {
-  color: #387ddd;
+  color: var(--accent);
 }
 
 .panel {
-  background: #fff;
-  border: 1px solid #e3e7ed;
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: 11px;
-  box-shadow: 0 2px 4px #24344a02;
+  box-shadow: 0 2px 4px var(--shadow);
 }
 
 .panel-heading {
@@ -108,16 +110,16 @@ h2 {
 }
 
 .hole-dot {
-  background: #4b86dd;
+  background: var(--hole);
 }
 
 .shaft-dot {
-  background: #35a482;
+  background: var(--shaft);
 }
 
 .panel-heading p {
   margin: 4px 0 0;
-  color: #929baa;
+  color: var(--text-muted);
   font-size: 11px;
 }
 
@@ -128,14 +130,14 @@ h2 {
   background: none;
   border: 0;
   border-radius: 4px;
-  color: #8994a4;
+  color: var(--text-muted);
   font-size: 10px;
   padding: 5px 0 5px 5px;
   white-space: nowrap;
 }
 
 .text-button:hover {
-  color: #3578d5;
+  color: var(--accent);
 }
 
 .text-button svg {

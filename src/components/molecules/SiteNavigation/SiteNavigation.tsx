@@ -1,6 +1,7 @@
 import './SiteNavigation.css';
 import React from 'react';
 import { NavLink } from 'react-router-dom';
+import ThemeToggle from '../../atoms/ThemeToggle/ThemeToggle';
 
 export default function SiteNavigation() {
   return (
@@ -11,7 +12,10 @@ export default function SiteNavigation() {
         </span>iso<span className="brand-light">fits</span>
         <span className="brand-period">.</span>
       </NavLink>
-      <NavLink className="help-link" to="/help">Help</NavLink>
+      <div className="nav-links">
+        <NavLink className="help-link" to="/help">Help</NavLink>
+        <ThemeToggle />
+      </div>
     </nav>
   );
 }
