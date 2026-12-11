@@ -26,5 +26,5 @@ export function formatMagnitude(value: number, unit: DeviationUnit): string {
 export function formatDeviation(value: number, unit: DeviationUnit): string {
   return unit === 'µm'
     ? signed(value)
-    : `${value > 0 ? '+' : value < 0 ? '−' : ''}${(Math.abs(value) / 1000).toFixed(4).replace(/0$/, '')}`;
+    : `${value > 0 ? '+' : value < 0 ? '−' : ''}${(Math.abs(value) / 1000).toFixed(5).replace(/0{1,2}$/, '')}`;
 }

@@ -2,6 +2,13 @@
 
 A React + TypeScript site built with Vite, ready for GitHub Pages.
 
+## Sources
+
+https://machiningcharts.com/iso-286/
+https://amesweb.info/fits-tolerances/tolerance-calculator.aspx
+
+Run `npm test` to check the calculation tables, boundaries and formatting.
+
 ## Run locally
 
 Requires Node.js 22.12+ (Node.js 22 LTS recommended).

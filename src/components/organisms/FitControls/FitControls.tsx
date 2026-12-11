@@ -1,6 +1,5 @@
 import './FitControls.css';
-import { Link } from 'react-router-dom';
-import { holeClasses, shaftClasses } from '../../../lib/fits';
+import { availableClasses, holeClasses, shaftClasses } from '../../../lib/fits';
 import type { DeviationUnit } from '../../../lib/fitFormatting';
 import Icon from '../../atoms/Icon/Icon';
 import ClassSelect from '../../molecules/ClassSelect/ClassSelect';
@@ -52,8 +51,8 @@ export default function FitControls({ nominal, holeClass, shaftClass, unit, erro
         aria-describedby="nominal-hint"
       />
       <p className="input-hint" id="nominal-hint">Supported range: &gt; 0 to 500 mm</p>
-      <ClassSelect title="Hole" kind="hole" value={holeClass} classes={holeClasses} onChange={onHoleChange} />
-      <ClassSelect title="Shaft" kind="shaft" value={shaftClass} classes={shaftClasses} onChange={onShaftChange} />
+      <ClassSelect title="Hole" kind="hole" value={holeClass} classes={holeClasses} available={availableClasses(nominal, true)} onChange={onHoleChange} />
+      <ClassSelect title="Shaft" kind="shaft" value={shaftClass} classes={shaftClasses} available={availableClasses(nominal, false)} onChange={onShaftChange} />
       <div className="quick-fits">
         <h3>Common fits</h3>
         <div className="preset-grid">
