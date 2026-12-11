@@ -1,0 +1,37 @@
+.fit-range-panel .panel-heading {
+  padding: 20px 24px 0;
+}
+
+.fit-range-chart {
+  display: block;
+  width: 100%;
+}
+
+.fit-range-negative {
+  fill: var(--danger-soft);
+  stroke: var(--danger);
+  stroke-width: 2;
+}
+
+.fit-range-positive {
+  fill: var(--success-soft);
+  stroke: var(--success);
+  stroke-width: 2;
+}
+
+.fit-range-note {
+  margin: 0 24px;
+  padding: 0 0 16px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+
+@media (max-width: 700px) {
+  .fit-range-panel .panel-heading {
+    padding: 19px 18px 0;
+  }
+
+  .fit-range-note {
+    margin: 0 18px;
+  }
+}

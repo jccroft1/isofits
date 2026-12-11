@@ -10,6 +10,7 @@ import FitControls from '../../organisms/FitControls/FitControls';
 import FitSummary from '../../organisms/FitSummary/FitSummary';
 import ToleranceChart from '../../organisms/ToleranceChart/ToleranceChart';
 import FitLimits from '../../organisms/FitLimits/FitLimits';
+import FitRangeChart from '../../organisms/FitRangeChart/FitRangeChart';
 
 export default function Home() {
   const [nominal, setNominal] = useState('25');
@@ -81,6 +82,7 @@ export default function Home() {
             <>
               <FitSummary result={result} nominal={nominal} holeClass={holeClass} shaftClass={shaftClass} unit={unit} />
               <ToleranceChart result={result} holeClass={holeClass} shaftClass={shaftClass} unit={unit} svgRef={svgRef} onDownload={download} />
+              <FitRangeChart result={result} unit={unit} />
               <FitLimits result={result} holeClass={holeClass} shaftClass={shaftClass} unit={unit} copyStatus={copyStatus} onCopy={copy} />
               <div className="result-note">
                 <span>ⓘ</span>
