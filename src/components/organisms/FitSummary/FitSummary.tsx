@@ -1,6 +1,6 @@
 import './FitSummary.css';
 import type { FitResult } from '../../../lib/fits';
-import { formatDeviation } from '../../../lib/fitFormatting';
+import { fitMetrics, formatMagnitude } from '../../../lib/fitFormatting';
 import type { DeviationUnit } from '../../../lib/fitFormatting';
 
 interface FitSummaryProps {
@@ -32,6 +32,7 @@ function getFitDescription(result: FitResult): string {
 
 export default function FitSummary({ result, nominal, holeClass, shaftClass, unit }: FitSummaryProps) {
   const description = getFitDescription(result);
+  const metrics = fitMetrics(result);
 
   return (
     <section className="panel result-summary">
@@ -43,9 +44,9 @@ export default function FitSummary({ result, nominal, holeClass, shaftClass, uni
         <span className={`fit-badge ${result.type.toLowerCase()}`}><span className="dot" />{result.type} fit</span>
       </div>
       <div className="fit-metrics">
-        <div><span>Minimum signed fit</span><strong>{formatDeviation(result.min, unit)} <small>{unit}</small></strong></div>
-        <span className="metric-connector">⟶</span>
-        <div><span>Maximum signed fit</span><strong>{formatDeviation(result.max, unit)} <small>{unit}</small></strong></div>
+        <div><span>{metrics[0][0]}</span><strong>{formatMagnitude(metrics[0][1], unit)} <small>{unit}</small></strong></div>
+        <span className="metric-connector">{result.type === 'Transition' ? '/' : '⟶'}</span>
+        <div><span>{metrics[1][0]}</span><strong>{formatMagnitude(metrics[1][1], unit)} <small>{unit}</small></strong></div>
         <p>{description}</p>
       </div>
     </section>

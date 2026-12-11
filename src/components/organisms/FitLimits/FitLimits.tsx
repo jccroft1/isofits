@@ -1,6 +1,6 @@
 import './FitLimits.css';
 import type { FitResult, ToleranceZone } from '../../../lib/fits';
-import { formatDeviation } from '../../../lib/fitFormatting';
+import { formatDeviation, formatSize } from '../../../lib/fitFormatting';
 import type { DeviationUnit } from '../../../lib/fitFormatting';
 import Icon from '../../atoms/Icon/Icon';
 
@@ -17,8 +17,8 @@ interface FitLimitsProps {
 
 export default function FitLimits({ result, holeClass, shaftClass, unit, copyStatus, onCopy }: FitLimitsProps) {
   const rows: LimitsRow[] = [
-    ['Maximum size', z => (result.nominal + z[1] / 1000).toFixed(4).replace(/0$/, ''), 'mm'],
-    ['Minimum size', z => (result.nominal + z[0] / 1000).toFixed(4).replace(/0$/, ''), 'mm'],
+    ['Maximum size', z => formatSize(result.nominal, z[1]), 'mm'],
+    ['Minimum size', z => formatSize(result.nominal, z[0]), 'mm'],
     ['Upper deviation', z => formatDeviation(z[1], unit), unit],
     ['Lower deviation', z => formatDeviation(z[0], unit), unit],
     ['Tolerance width', z => formatDeviation(z[1] - z[0], unit).replace('+', ''), unit],

@@ -4,7 +4,7 @@ import { Link } from 'react-router-dom';
 import { calculate } from '../../../lib/fits';
 import { serializeSvg } from '../../../lib/svgExport';
 import type { FitResult } from '../../../lib/fits';
-import { formatDeviation } from '../../../lib/fitFormatting';
+import { fitMetrics, formatMagnitude, formatSize } from '../../../lib/fitFormatting';
 import type { DeviationUnit } from '../../../lib/fitFormatting';
 import FitControls from '../../organisms/FitControls/FitControls';
 import FitSummary from '../../organisms/FitSummary/FitSummary';
@@ -37,7 +37,10 @@ export default function Home() {
   const copy = async () => {
     if (!result) return;
     const designation = `${nominal} ${holeClass}/${shaftClass}`;
-    const text = `${designation}\n${result.type} fit\nHole: ${(result.nominal + result.hole[0] / 1000).toFixed(4)}–${(result.nominal + result.hole[1] / 1000).toFixed(4)} mm\nShaft: ${(result.nominal + result.shaft[0] / 1000).toFixed(4)}–${(result.nominal + result.shaft[1] / 1000).toFixed(4)} mm\nSigned fit: ${formatDeviation(result.min, unit)} to ${formatDeviation(result.max, unit)} ${unit}`;
+    const metrics = fitMetrics(result)
+      .map(([label, value]) => `${label}: ${formatMagnitude(value, unit)} ${unit}`)
+      .join('\n');
+    const text = `${designation}\n${result.type} fit\nHole: ${formatSize(result.nominal, result.hole[0])}–${formatSize(result.nominal, result.hole[1])} mm\nShaft: ${formatSize(result.nominal, result.shaft[0])}–${formatSize(result.nominal, result.shaft[1])} mm\n${metrics}`;
     try {
       await navigator.clipboard.writeText(text);
       setCopyStatus('Results copied');
@@ -81,7 +84,7 @@ export default function Home() {
               <FitLimits result={result} holeClass={holeClass} shaftClass={shaftClass} unit={unit} copyStatus={copyStatus} onCopy={copy} />
               <div className="result-note">
                 <span>ⓘ</span>
-                <p>Size interval: &gt; {result.step[0]}–{result.step[1]} mm. Positive fit = clearance; negative fit = interference. All values are diametral.</p>
+                <p>Size interval: &gt; {result.step[0]}–{result.step[1]} mm. Clearance and interference are shown as positive magnitudes. Deviations remain signed relative to nominal size. All values are diametral.</p>
               </div>
             </>
           )}
