@@ -1,12 +1,13 @@
 import './FitControls.css';
 import { availableClasses, holeClasses, shaftClasses } from '../../../lib/fits';
+import { maxNominal } from '../../../lib/data/it-widths';
 import type { DeviationUnit } from '../../../lib/fitFormatting';
 import Icon from '../../atoms/Icon/Icon';
 import ClassSelect from '../../molecules/ClassSelect/ClassSelect';
 
 const presets = [
-  ['H7', 'g6', 'Sliding'], ['H7', 'h6', 'Locational'], ['H8', 'f7', 'Running'],
-  ['H7', 'k6', 'Transition'], ['H7', 'p6', 'Press'],
+  ['H7', 'h6', 'Zero-line shaft'], ['H7', 'js6', 'Centered shaft'],
+  ['JS7', 'h6', 'Centered hole'], ['JS7', 'js6', 'Centered zones'],
 ];
 
 interface FitControlsProps {
@@ -24,7 +25,9 @@ interface FitControlsProps {
 
 export default function FitControls({ nominal, holeClass, shaftClass, unit, error, onNominalChange, onHoleChange, onShaftChange, onUnitChange, onReset }: FitControlsProps) {
   const nominalValue = Number(nominal);
-  const sliderValue = Number.isFinite(nominalValue) ? Math.min(500, Math.max(0.1, nominalValue)) : 0.1;
+  const sliderValue = Number.isFinite(nominalValue) ? Math.min(maxNominal, Math.max(1, Math.round(nominalValue))) : 1;
+  const availableHoles = availableClasses(nominal, true);
+  const availableShafts = availableClasses(nominal, false);
 
   return (
     <aside className="controls panel" aria-label="Fit controls">
@@ -35,14 +38,14 @@ export default function FitControls({ nominal, holeClass, shaftClass, unit, erro
       <label className="nominal-label" htmlFor="nominal">Nominal size</label>
       <div className={`number-input ${error ? 'invalid' : ''}`}>
         <span>⌀</span>
-        <input id="nominal" type="number" min="0" max="500" step="any" value={nominal} onChange={e => onNominalChange(e.target.value)} aria-invalid={!!error} aria-describedby="nominal-hint" />
+        <input id="nominal" type="number" min="0" max={maxNominal} step="any" value={nominal} onChange={e => onNominalChange(e.target.value)} aria-invalid={!!error} aria-describedby="nominal-hint" />
         <span>mm</span>
       </div>
       <input
         className="nominal-slider"
         type="range"
         min="1"
-        max="500"
+        max={maxNominal}
         step="1"
         value={sliderValue}
         onChange={e => onNominalChange(e.target.value)}
@@ -50,14 +53,14 @@ export default function FitControls({ nominal, holeClass, shaftClass, unit, erro
         aria-valuetext={`${sliderValue} mm`}
         aria-describedby="nominal-hint"
       />
-      <p className="input-hint" id="nominal-hint">Supported range: &gt; 0 to 500 mm</p>
-      <ClassSelect title="Hole" kind="hole" value={holeClass} classes={holeClasses} available={availableClasses(nominal, true)} onChange={onHoleChange} />
-      <ClassSelect title="Shaft" kind="shaft" value={shaftClass} classes={shaftClasses} available={availableClasses(nominal, false)} onChange={onShaftChange} />
+      <p className="input-hint" id="nominal-hint">Nominal range: &gt; 0 to {maxNominal} mm. Extracted H/h and JS/js classes only; grades depend on size.</p>
+      <ClassSelect title="Hole" kind="hole" value={holeClass} classes={holeClasses} available={availableHoles} onChange={onHoleChange} />
+      <ClassSelect title="Shaft" kind="shaft" value={shaftClass} classes={shaftClasses} available={availableShafts} onChange={onShaftChange} />
       <div className="quick-fits">
-        <h3>Common fits</h3>
+        <h3>Example fits</h3>
         <div className="preset-grid">
           {presets.map(([h, s, label]) => (
-            <button key={s} className={h === holeClass && s === shaftClass ? 'preset active' : 'preset'} onClick={() => { onHoleChange(h); onShaftChange(s); }}>
+            <button key={`${h}/${s}`} disabled={!availableHoles.includes(h) || !availableShafts.includes(s)} className={h === holeClass && s === shaftClass ? 'preset active' : 'preset'} onClick={() => { onHoleChange(h); onShaftChange(s); }}>
               <strong>{h}/{s}</strong><span>{label}</span>
             </button>
           ))}

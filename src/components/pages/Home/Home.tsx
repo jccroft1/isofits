@@ -15,7 +15,7 @@ import FitRangeChart from '../../organisms/FitRangeChart/FitRangeChart';
 export default function Home() {
   const [nominal, setNominal] = useState('25');
   const [holeClass, setHole] = useState('H7');
-  const [shaftClass, setShaft] = useState('g6');
+  const [shaftClass, setShaft] = useState('h6');
   const [unit, setUnit] = useState<DeviationUnit>('µm');
   const [copyStatus, setCopyStatus] = useState('');
   const svgRef = useRef<SVGSVGElement>(null);
@@ -30,7 +30,7 @@ export default function Home() {
   const reset = () => {
     setNominal('25');
     setHole('H7');
-    setShaft('g6');
+    setShaft('h6');
     setUnit('µm');
     setCopyStatus('');
   };
@@ -86,14 +86,14 @@ export default function Home() {
               <FitLimits result={result} holeClass={holeClass} shaftClass={shaftClass} unit={unit} copyStatus={copyStatus} onCopy={copy} />
               <div className="result-note">
                 <span>ⓘ</span>
-                <p>Size interval: &gt; {result.step[0]}–{result.step[1]} mm. Clearance and interference are shown as positive magnitudes. Deviations remain signed relative to nominal size. All values are diametral.</p>
+                <p>Lookup interval: &gt; {result.step[0]} and ≤ {result.step[1]} mm. Clearance and interference are shown as positive magnitudes. Deviations remain signed relative to nominal size. All values are diametral.</p>
               </div>
             </>
           )}
         </div>
       </div>
       <footer className="workspace-footer">
-        <span>Reference subset of ISO 286 · Verify critical dimensions against the applicable standard.</span>
+        <span>ISO 286 IT widths · Selected fit classes · Verify critical dimensions against the applicable standard.</span>
       </footer>
     </section>
   );
